@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimpleShop - E-Commerce</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" id="homeLink">SimpleShop</a>
+      <nav class="nav-actions" id="navActions"></nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="alertBox" class="alert hidden"></div>
+
+    <!-- Auth Section -->
+    <section id="authSection" class="card hidden">
+      <div class="auth-tabs">
+        <button id="loginTab" class="tab-btn active">Login</button>
+        <button id="registerTab" class="tab-btn">Register</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <h2>Login</h2>
+        <label>Email
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="loginPassword" required placeholder="••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+
+      <form id="registerForm" class="form hidden">
+        <h2>Create Account</h2>
+        <label>Username
+          <input type="text" id="regUsername" required placeholder="johndoe" />
+        </label>
+        <label>Email
+          <input type="email" id="regEmail" required placeholder="you@example.com" />
+        </label>
+        <label>Password (min 6 chars)
+          <input type="password" id="regPassword" required minlength="6" placeholder="••••••" />
+        </label>
+        <label>Role
+          <select id="regRole">
+            <option value="user">User (Customer)</option>
+            <option value="admin">Admin (Store Manager)</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+    </section>
+
+    <!-- Store Catalog -->
+    <section id="catalogSection">
+      <div class="section-header">
+        <h1>Products</h1>
+        <div class="header-actions">
+          <button id="viewCartBtn" class="btn btn-secondary">Cart (<span id="cartCount">0</span>)</button>
+        </div>
+      </div>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+    <!-- Shopping Cart & Checkout -->
+    <section id="cartSection" class="card hidden">
+      <div class="section-header">
+        <h2>Your Cart</h2>
+        <button id="backToShopBtn" class="btn btn-secondary btn-sm">Continue Shopping</button>
+      </div>
+      <div id="cartItems"></div>
+      <div id="cartSummary" class="cart-summary hidden">
+        <div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+        <button id="checkoutBtn" class="btn btn-primary">Place Order</button>
+      </div>
+    </section>
+
+    <!-- My Orders -->
+    <section id="ordersSection" class="card hidden">
+      <div class="section-header">
+        <h2>My Orders</h2>
+        <button id="ordersBackBtn" class="btn btn-secondary btn-sm">Back to Shop</button>
+      </div>
+      <div id="myOrdersList"></div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="adminSection" class="hidden">
+      <div class="section-header">
+        <h1>Admin Dashboard</h1>
+        <button id="adminBackBtn" class="btn btn-secondary btn-sm">Back to Shop</button>
+      </div>
+
+      <div class="card">
+        <h3>Add New Product</h3>
+        <form id="addProductForm" class="form">
+          <label>Name
+            <input type="text" id="prodName" required placeholder="Product name" />
+          </label>
+          <label>Description
+            <input type="text" id="prodDesc" placeholder="Short description" />
+          </label>
+          <div class="row-2">
+            <label>Price ($)
+              <input type="number" id="prodPrice" step="0.01" min="0" required placeholder="29.99" />
+            </label>
+            <label>Stock
+              <input type="number" id="prodStock" min="0" required placeholder="10" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Product</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Manage Products</h3>
+        <div id="adminProductsList"></div>
+      </div>
+
+      <div class="card">
+        <h3>All Customer Orders</h3>
+        <div id="adminOrdersList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
